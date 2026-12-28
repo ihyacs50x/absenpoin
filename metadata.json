@@ -1,0 +1,8 @@
+{
+  "name": "Remix AbsenWali",
+  "description": "Aplikasi satu halaman bagi wali kelas untuk mencatat kehadiran siswa dan menyimpannya ke Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
