@@ -1,4 +1,4 @@
-export type ViewId = 'cover' | 'login' | 'menu' | 'absensi' | 'poin';
+export type ViewId = 'cover' | 'login' | 'absensi' | 'poin';
 
 export type AbsensiStatus = 'Izin' | 'Sakit' | 'Alpa';
 export type NormalizedAbsensiStatus = AbsensiStatus | 'Hadir' | '';

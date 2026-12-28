@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AbsensiView } from './components/AbsensiView';
 import { CoverView } from './components/CoverView';
 import { LoginView } from './components/LoginView';
-import { MenuView } from './components/MenuView';
 import { PoinView } from './components/PoinView';
 import { SpotlightTour } from './components/SpotlightTour';
 import { Toast } from './components/Toast';
+import { WorkspaceHeader } from './components/WorkspaceHeader';
 import { SESSION_KEY, STALE_STORAGE_KEYS, findRuleByNo } from './data/constants';
 import type {
   AbsensiFormRow,
@@ -77,7 +77,7 @@ export default function App() {
       const saved = sessionStorage.getItem(SESSION_KEY);
       if (saved) {
         setLoggedClass(saved);
-        setView('menu');
+        setView('absensi');
       }
     } catch {
       // Abaikan jika browser memblokir storage
@@ -237,7 +237,7 @@ export default function App() {
         <CoverView
           onEnter={() => {
             if (loggedClass) {
-              setView('menu');
+              setView('absensi');
             } else {
               setView('login');
               if (!akun.length && !loading) void loadAllData(false);
@@ -255,53 +255,45 @@ export default function App() {
           onRetry={() => void loadAllData(true)}
           onLoginSuccess={(kelas) => {
             persistSessionClass(kelas);
-            setView('menu');
+            setView('absensi');
           }}
         />
       )}
 
-      {view === 'menu' && (
-        <MenuView
-          loggedClass={loggedClass}
-          onOpenAbsensi={() => setView('absensi')}
-          onOpenPoin={() => setView('poin')}
-          onLogout={handleLogout}
-        />
-      )}
+      {(view === 'absensi' || view === 'poin') && (
+        <div className="min-h-screen bg-canvas">
+          <WorkspaceHeader
+            activeTab={view}
+            loggedClass={loggedClass}
+            onSelectTab={(tab) => {
+              setActiveTour(null);
+              setView(tab);
+            }}
+            onStartTour={(el) => handleStartTour(view, el)}
+            onLogout={handleLogout}
+          />
 
-      {view === 'absensi' && (
-        <AbsensiView
-          loggedClass={loggedClass}
-          students={classStudents}
-          absensi={absensi}
-          onBackMenu={() => {
-            setActiveTour(null);
-            setView('menu');
-          }}
-          onLogout={handleLogout}
-          onRefresh={() => void loadAllData(true)}
-          onSaveAbsensi={handleSaveAbsensi}
-          onStartTour={(el) => handleStartTour('absensi', el)}
-          onToast={showToast}
-        />
-      )}
-
-      {view === 'poin' && (
-        <PoinView
-          loggedClass={loggedClass}
-          students={classStudents}
-          poin={poin}
-          onBackMenu={() => {
-            setActiveTour(null);
-            setView('menu');
-          }}
-          onLogout={handleLogout}
-          onRefresh={() => void loadAllData(true)}
-          onSavePoin={handleSavePoin}
-          onMarkSanction={handleMarkSanction}
-          onStartTour={(el) => handleStartTour('poin', el)}
-          onToast={showToast}
-        />
+          {view === 'absensi' ? (
+            <AbsensiView
+              loggedClass={loggedClass}
+              students={classStudents}
+              absensi={absensi}
+              onRefresh={() => void loadAllData(true)}
+              onSaveAbsensi={handleSaveAbsensi}
+              onToast={showToast}
+            />
+          ) : (
+            <PoinView
+              loggedClass={loggedClass}
+              students={classStudents}
+              poin={poin}
+              onRefresh={() => void loadAllData(true)}
+              onSavePoin={handleSavePoin}
+              onMarkSanction={handleMarkSanction}
+              onToast={showToast}
+            />
+          )}
+        </div>
       )}
 
       <SpotlightTour

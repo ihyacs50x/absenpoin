@@ -5,10 +5,10 @@ export const TOURS: Record<TourKey, TourDefinition> = {
     label: 'Panduan Absensi',
     steps: [
       {
-        target: '#absensi-header-info',
-        title: 'Navigasi & Kelas Aktif',
-        desc: 'Bagian ini menampilkan kelas yang sedang Anda kelola. Klik tombol Menu kapan saja untuk berpindah ke modul Poin Pelanggaran.',
-        tip: 'Pastikan nama kelas yang tampil sesuai sebelum mencatat absensi.',
+        target: '#workspace-tabs',
+        title: 'Pindah Halaman Lewat Tab',
+        desc: 'Gunakan tab Absensi dan Poin di bagian atas untuk berpindah cepat antara pencatatan kehadiran dan pelanggaran tata tertib tanpa kembali ke menu.',
+        tip: 'Kelas aktif dan tombol Panduan selalu tersedia di bagian atas layar.',
       },
       {
         target: '#absensi-date-wrap',
@@ -59,9 +59,9 @@ export const TOURS: Record<TourKey, TourDefinition> = {
     label: 'Panduan Poin',
     steps: [
       {
-        target: '#poin-header-info',
-        title: 'Navigasi & Kelas Aktif',
-        desc: 'Anda berada di halaman Poin Pelanggaran Tata Tertib untuk kelas aktif ini. Klik tombol Menu untuk kembali memilih modul Absensi.',
+        target: '#workspace-tabs',
+        title: 'Pindah Halaman Lewat Tab',
+        desc: 'Anda sedang berada di tab Poin Pelanggaran. Klik tab Absensi kapan saja untuk kembali mencatat kehadiran siswa kelas aktif ini.',
       },
       {
         target: '#poin-date-wrap',
