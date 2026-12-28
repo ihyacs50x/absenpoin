@@ -1,4 +1,4 @@
-import { HelpCircle } from 'lucide-react';
+import { ArrowLeft, HelpCircle, LogOut } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { RULES, findRuleByNo } from '../data/constants';
 import type { PoinFormRow, PoinRecord, ToastType } from '../types';
@@ -96,38 +96,49 @@ export function PoinView({
   return (
     <section className="min-h-screen px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-[1400px] space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-borderline pb-4">
-          <div id="poin-header-info" className="flex items-center gap-3">
+        <header className="flex items-center justify-between gap-2 border-b border-borderline pb-3.5 sm:gap-3 sm:pb-4">
+          <div id="poin-header-info" className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onBackMenu}
-              className="whitespace-nowrap shrink-0 rounded-lg border border-borderline bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+              aria-label="Kembali ke Menu"
+              title="Menu"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-borderline bg-surface text-xs font-semibold text-ink transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
             >
-              Menu
+              <ArrowLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Menu</span>
             </button>
-            <div>
-              <h2 className="text-lg font-bold text-ink">Poin Pelanggaran Tata Tertib</h2>
-              <p className="text-xs font-medium text-muted">
+            <div className="min-w-0">
+              <h2 className="truncate text-base font-bold leading-tight text-ink sm:text-lg">
+                <span className="sm:hidden">Poin Pelanggaran</span>
+                <span className="hidden sm:inline">Poin Pelanggaran Tata Tertib</span>
+              </h2>
+              <p className="truncate text-[11px] font-medium leading-snug text-muted sm:text-xs">
                 Kelas Aktif: <span className="font-semibold text-primary">{loggedClass}</span>
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               id="btn-poin-tour"
               type="button"
               onClick={(e) => onStartTour(e.currentTarget)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-primary/35 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+              aria-label="Panduan"
+              title="Panduan"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/35 bg-primary/5 text-xs font-semibold text-primary transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
             >
-              <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Panduan</span>
+              <HelpCircle className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Panduan</span>
             </button>
             <button
               type="button"
               onClick={onLogout}
-              className="whitespace-nowrap shrink-0 rounded-lg border border-borderline bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+              aria-label="Keluar"
+              title="Keluar"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-borderline bg-surface text-xs font-semibold text-ink transition hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-auto sm:w-auto sm:px-3.5 sm:py-1.5"
             >
-              Keluar
+              <LogOut className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
         </header>
