@@ -3,11 +3,13 @@ import { useState } from 'react';
 export function SchoolCrest() {
   const [imgFailed, setImgFailed] = useState(false);
 
+  const logoSrc = `${import.meta.env.BASE_URL}assets/aistudio/logo_74aa6821.png`;
+
   return (
-    <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-borderline bg-canvas p-2.5">
+    <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-2xl border border-borderline bg-canvas p-2">
       {!imgFailed ? (
         <img
-          src="./logo.png"
+          src={logoSrc}
           alt="Logo SMK Negeri 1 Murung Pudak"
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain"
