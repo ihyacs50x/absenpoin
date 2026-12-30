@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AbsensiView } from './components/AbsensiView';
-import { CoverView } from './components/CoverView';
 import { LoginView } from './components/LoginView';
 import { PoinView } from './components/PoinView';
 import { SpotlightTour } from './components/SpotlightTour';
@@ -23,7 +22,7 @@ import { fetchSheetData, postAbsensi, postPoin, postUpdateSanksi } from './utils
 import { formatLocalTimestamp, normalizeClassKey } from './utils/dates';
 
 export default function App() {
-  const [view, setView] = useState<ViewId>('cover');
+  const [view, setView] = useState<ViewId>('login');
   const [loggedClass, setLoggedClass] = useState<string>('');
   const [akun, setAkun] = useState<AkunRecord[]>([]);
   const [siswa, setSiswa] = useState<SiswaRecord[]>([]);
@@ -108,7 +107,7 @@ export default function App() {
   const handleLogout = useCallback(() => {
     setActiveTour(null);
     persistSessionClass('');
-    setView('cover');
+    setView('login');
   }, [persistSessionClass]);
 
   const handleSaveAbsensi = useCallback(
@@ -233,25 +232,11 @@ export default function App() {
     <>
       <Toast toast={toast} />
 
-      {view === 'cover' && (
-        <CoverView
-          onEnter={() => {
-            if (loggedClass) {
-              setView('absensi');
-            } else {
-              setView('login');
-              if (!akun.length && !loading) void loadAllData(false);
-            }
-          }}
-        />
-      )}
-
       {view === 'login' && (
         <LoginView
           akun={akun}
           loading={loading}
           fetchError={fetchError}
-          onBack={() => setView('cover')}
           onRetry={() => void loadAllData(true)}
           onLoginSuccess={(kelas) => {
             persistSessionClass(kelas);

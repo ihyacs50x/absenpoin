@@ -14,13 +14,20 @@ export async function fetchSheetData(): Promise<SheetDataBundle> {
   const data = (await res.json()) as RawGasResponse;
 
   const rawAkun = Array.isArray(data.akun) ? data.akun : [];
+  const seenClasses = new Set<string>();
   const akun: AkunRecord[] = rawAkun
     .slice(1)
     .map((r) => ({
       kelas: String(r && r[0] !== undefined ? r[0] : '').trim(),
       password: String(r && r[1] !== undefined ? r[1] : '').trim(),
     }))
-    .filter((a) => a.kelas && a.password && a.kelas.toUpperCase() !== 'PILIH KELAS');
+    .filter((a) => {
+      if (!a.kelas || a.kelas.toUpperCase() === 'PILIH KELAS') return false;
+      const key = a.kelas.toLowerCase();
+      if (seenClasses.has(key)) return false;
+      seenClasses.add(key);
+      return true;
+    });
 
   const rawSiswa = Array.isArray(data.siswa) ? data.siswa : [];
   const siswa: SiswaRecord[] = rawSiswa
